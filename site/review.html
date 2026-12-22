@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Review us · Next GEN Online Services</title>
+  <meta name="description" content="Tap the stars, get a ready-made review and post it on Google.">
+  <meta name="theme-color" content="#080b1a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Next GEN Online Services">
+  <meta property="og:description" content="Tap the stars, get a ready-made review and post it on Google.">
+  <meta property="og:image" content="/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/boot.js"></script>
+</head>
+<body data-page="review">
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <main class="app">
+    <header class="topbar" id="topbar"></header>
+    <div class="page-head center enter">
+      <h1 data-i18n="rv.title">How was your experience?</h1>
+      <p data-i18n="rv.sub">Tap the stars. We’ll help you write it.</p>
+    </div>
+    <section class="card stars-card enter" style="--i:1">
+      <div class="stars" id="stars" role="radiogroup" aria-label="Rating"></div>
+      <div class="rating-label hint" id="ratingLabel" aria-live="polite"></div>
+    </section>
+
+    <div id="builder" class="stack section" hidden>
+      <section class="card step-in">
+        <p class="field-label"><span data-icon="layers"></span><span data-i18n="rv.service">What did you get done?</span></p>
+        <div class="chips" id="svcChips"></div>
+      </section>
+      <section class="card step-in" style="animation-delay:.07s">
+        <p class="field-label"><span data-icon="sparkles"></span><span id="tagTitle"></span></p>
+        <div class="chips" id="tagChips"></div>
+      </section>
+      <section class="step-in" style="animation-delay:.14s">
+        <p class="field-label"><span data-icon="languages"></span><span data-i18n="rv.lang">Review language</span></p>
+        <div class="seg" role="radiogroup" id="langSeg">
+          <span class="seg-ind" aria-hidden="true"></span>
+          <button type="button" role="radio" data-rl="en">English</button>
+          <button type="button" role="radio" data-rl="bn" lang="bn">বাংলা</button>
+          <button type="button" role="radio" data-rl="hi" lang="hi">हिन्दी</button>
+        </div>
+      </section>
+      <section class="card review-box step-in" style="animation-delay:.21s">
+        <div class="review-head">
+          <label class="field-label" for="reviewText" style="margin:0"><span data-icon="square-pen"></span><span data-i18n="rv.yours">Your review</span></label>
+          <span class="auto-badge"><span data-icon="sparkles"></span><span data-i18n="rv.auto">Auto-written</span></span>
+        </div>
+        <textarea id="reviewText" class="review-text" rows="4" maxlength="1000"></textarea>
+        <div class="review-foot">
+          <small data-i18n="rv.hint">Edit it so it matches your real experience.</small>
+          <button type="button" class="btn btn-ghost btn-sm" id="another"><span data-icon="refresh-cw"></span><span data-i18n="rv.another">Write another</span></button>
+        </div>
+      </section>
+      <div class="post-actions step-in" style="animation-delay:.28s">
+        <button type="button" class="btn btn-primary btn-shine btn-block btn-google" id="post"><span class="g-badge"><span data-icon="google"></span></span><span data-i18n="rv.post">Copy &amp; post on Google</span></button>
+        <a class="btn btn-ghost btn-block" id="waFeedback" target="_blank" rel="noopener" hidden><span data-icon="whatsapp"></span><span data-i18n="rv.waAlso">Also tell us on WhatsApp</span></a>
+      </div>
+    </div>
+    <footer id="footer"></footer>
+  </main>
+  <script src="assets/js/vendor/qrcode.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/review.js"></script>
+</body>
+</html>

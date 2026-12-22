@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pay by UPI · Next GEN Online Services</title>
+  <meta name="description" content="Pay Next GEN Online Services with any UPI app or QR code.">
+  <meta name="theme-color" content="#080b1a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Next GEN Online Services">
+  <meta property="og:description" content="Pay Next GEN Online Services with any UPI app or QR code.">
+  <meta property="og:image" content="/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/boot.js"></script>
+</head>
+<body data-page="pay">
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <main class="app">
+    <header class="topbar" id="topbar"></header>
+    <div class="page-head center enter">
+      <h1 data-i18n="pay.title">Pay with UPI</h1>
+      <p data-i18n="pay.sub">Fast, direct and no extra charge from us</p>
+    </div>
+    <section class="card enter" style="--i:1">
+      <div class="payee">
+        <span class="logo-mini" data-l="logoText">NG</span>
+        <div><small data-i18n="pay.to">Paying to</small><strong data-l="upi.payeeName"></strong></div>
+      </div>
+      <div class="upi-id"><code data-l="upi.id"></code><button type="button" class="btn btn-ghost btn-sm" id="copyUpi"><span data-icon="copy"></span><span data-i18n="c.copy">Copy</span></button></div>
+    </section>
+
+    <section class="card section enter" style="--i:2">
+      <label class="sr-only" for="amount" data-i18n="pay.amount">Amount (optional)</label>
+      <p class="center muted" style="font-size:13px" aria-hidden="true" data-i18n="pay.amount">Amount (optional)</p>
+      <div class="amount" id="amountWrap"><span aria-hidden="true">₹</span><input id="amount" inputmode="decimal" placeholder="0" autocomplete="off" maxlength="9"></div>
+      <div class="chips quick" id="quick"></div>
+      <input id="note" class="input" data-i18n-ph="pay.note" data-i18n-aria="pay.note" maxlength="50" autocomplete="off">
+      <a class="btn btn-primary btn-shine btn-block" id="payAny" style="margin-top:14px"><span data-icon="zap"></span><span id="payLabel">Pay with any UPI app</span></a>
+      <div class="or"><span data-i18n="pay.choose">or choose your app</span></div>
+      <div class="upi-apps" id="apps">
+        <a class="upi-app app-phonepe" data-app="phonepe"><i><span data-icon="phonepe"></span></i>PhonePe</a>
+        <a class="upi-app app-gpay" data-app="gpay"><i><span data-icon="googlepay"></span></i>Google Pay</a>
+        <a class="upi-app app-paytm" data-app="paytm"><i><span data-icon="paytm"></span></i>Paytm</a>
+      </div>
+      <p class="muted center" id="desktopHint" data-i18n="pay.desktop" style="margin-top:12px;font-size:13px" hidden>On a computer? Scan the QR with your phone.</p>
+    </section>
+
+    <section class="card section qr-wrap reveal">
+      <h2 class="section-title" data-i18n="pay.qrTitle">Scan &amp; pay</h2>
+      <p class="muted" style="font-size:13px" data-i18n="pay.qrSub">PhonePe, GPay, Paytm, BHIM or any UPI app</p>
+      <div class="qr-frame"><canvas class="qr-canvas" id="qr" role="img" aria-label="UPI QR code"></canvas></div>
+      <div class="qr-amount" id="qrAmount"></div>
+      <button type="button" class="btn btn-ghost" id="download"><span data-icon="download"></span><span data-i18n="pay.download">Download QR</span></button>
+    </section>
+
+    <section class="card section how reveal">
+      <h2 class="section-title" data-i18n="pay.how">App didn’t open?</h2>
+      <ol><li data-i18n="pay.how1"></li><li data-i18n="pay.how2"></li></ol>
+      <div class="safe"><span data-icon="shield-check"></span><span data-i18n="pay.verify">Check the receiver name before paying.</span></div>
+    </section>
+    <footer id="footer"></footer>
+  </main>
+  <script src="assets/js/vendor/qrcode.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/pay.js"></script>
+</body>
+</html>
