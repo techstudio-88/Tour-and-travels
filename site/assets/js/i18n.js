@@ -7,7 +7,7 @@ window.I18N = {
     'c.theme': 'Change theme', 'c.lang': 'বাংলায় দেখুন', 'c.powered': 'NFC card by',
 
     'st.open': 'Open now', 'st.closed': 'Closed', 'st.closes': 'closes {time}', 'st.opens': 'opens {time}',
-    'st.opensTomorrow': 'opens tomorrow {time}', 'st.opensDay': 'opens {day} {time}', 'st.offToday': 'Closed today',
+    'st.opensTomorrow': 'opens tomorrow ({day}) {time}', 'st.opensDay': 'opens {day} {time}', 'st.offToday': 'Closed today',
 
     'a.save': 'Save contact', 'a.saved': 'Contact file ready – open it to save', 'a.call': 'Call now', 'a.whatsapp': 'WhatsApp',
     'wa.hello': 'Hello {name}, I found you through your NFC card.',
@@ -77,7 +77,7 @@ window.I18N = {
     'c.theme': 'থিম বদলান', 'c.lang': 'View in English', 'c.powered': 'NFC কার্ড',
 
     'st.open': 'এখন খোলা', 'st.closed': 'এখন বন্ধ', 'st.closes': '{time}-এ বন্ধ হবে', 'st.opens': '{time}-এ খুলবে',
-    'st.opensTomorrow': 'কাল {time}-এ খুলবে', 'st.opensDay': '{day} {time}-এ খুলবে', 'st.offToday': 'আজ বন্ধ',
+    'st.opensTomorrow': 'কাল ({day}) {time}-এ খুলবে', 'st.opensDay': '{day} {time}-এ খুলবে', 'st.offToday': 'আজ বন্ধ',
 
     'a.save': 'কন্টাক্ট সেভ করুন', 'a.saved': 'কন্টাক্ট ফাইল তৈরি – খুলে সেভ করুন', 'a.call': 'কল করুন', 'a.whatsapp': 'হোয়াটসঅ্যাপ',
     'wa.hello': 'নমস্কার {name}, আপনাদের NFC কার্ড থেকে যোগাযোগ করছি।',
