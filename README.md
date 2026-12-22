@@ -8,12 +8,31 @@ Sirf HTML, CSS aur JavaScript hai. **Backend ya database ki zarurat nahi.**
 | Page | Kya hai |
 |---|---|
 | `index.html` | Tap animation, Save Contact, alag Call aur WhatsApp button, star shortcut, quick actions, flip hone wala visiting card (QR ke saath), timing |
-| `review.html` | Star chuno → review khud likh jata hai (English / বাংলা / हिन्दी) → copy → Google review khulta hai |
+| `review.html` | Star chuno → review khud likh jata hai (English / বাংলা / हिन्दी, har language me 500) → copy → Google review khulta hai |
 | `services.html` | 25 services ki rate list, search, estimate, WhatsApp order, UPI pay |
 | `pay.html` | UPI: koi bhi app / PhonePe / GPay / Paytm, live QR, QR download |
 | `contact.html` | Call, WhatsApp, Instagram, map, timing, enquiry form (WhatsApp par jata hai) |
 
 Extra: বাংলা/English toggle, dark/light theme, share QR, "Open now" status.
+
+## Auto review (500 + 500 + 500)
+
+Review `site/assets/js/reviews/` me likhe hain: `en.js`, `bn.js`, `hi.js`. Har file me 500 alag review.
+
+| Rating | Har language me kitne |
+|---|---|
+| 5 star | 300 |
+| 4 star | 120 |
+| 3 star | 50 |
+| 1–2 star | 30 |
+
+- Customer "What did you like?" wale chips chune to usi topic ka review aata hai. Service (PAN, Aadhaar...) chune to
+  uska naam bhi review me jud jata hai.
+- **Ek phone par** jab tak us rating ke saare review aa nahi jate, koi dobara nahi aata.
+- Alag-alag phone ek dusre ko nahi jante (backend nahi hai), isliye kabhi-kabhar do customers ko same line mil sakti hai.
+  Poori dukaan me kabhi repeat na ho, iske liye backend (jaise Supabase) chahiye.
+- Line badalni ya jodni ho to file me ek line = ek review. `#5 fast` jaisi line rating aur topic batati hai,
+  `#2` matlab 1–2 star, `{name}` ki jagah business ka naam aata hai.
 
 ## Local me chalana
 
@@ -39,6 +58,8 @@ python3 -m http.server 8080 --directory site
 
 1. `site/assets/js/config.js` me naam, number, UPI, maps, Instagram, timing aur rate list badlo.
    Review ke chips aur home page ke type hone wale shabd bhi isi me hain.
+   Review bank (`site/assets/js/reviews/`) online-service dukaan ke hisaab se likhe hain (form, document, gaon,
+   ek line me Tarapur). Dusre tarah ke business ke liye inhe dobara likhna padega.
 2. `site/*.html` ke `<head>` me `Next GEN Online Services` ko find & replace karo
    (title aur WhatsApp preview ke liye).
 3. `site/assets/img/` ke icons/`og.png` aur `site/manifest.webmanifest` ka naam badlo.
