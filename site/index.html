@@ -26,7 +26,61 @@
     <b data-i18n="splash.title">Connected!</b>
     <p id="splashSub"></p>
   </div>
-  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <linearGradient id="ctGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0079c4"/><stop offset=".55" stop-color="#0f8fd0"/><stop offset="1" stop-color="#00a866"/>
+      </linearGradient>
+    </defs></svg>
+    <svg class="circuit c-tr" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <g stroke="url(#ctGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path class="ct" pathLength="1" d="M240 22h-58l-20 20v50l-18 18H92"/>
+        <path class="ct" pathLength="1" d="M240 82h-32l-16 16v62l-16 16h-44"/>
+        <path class="ct" pathLength="1" d="M212 240v-36l-16-16h-36"/>
+      </g>
+      <g fill="url(#ctGrad)">
+        <circle class="pad" cx="92" cy="110" r="5"/>
+        <circle class="pad" cx="132" cy="176" r="5"/>
+        <circle class="pad" cx="160" cy="188" r="4"/>
+        <rect class="pad" x="196" y="15" width="13" height="13" rx="3.5"/>
+      </g>
+      <circle class="node" cx="212" cy="238" r="4" fill="url(#ctGrad)"/>
+    </svg>
+    <svg class="circuit c-tl" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <g stroke="url(#ctGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="ct" pathLength="1" d="M0 36h30l16 16v30"/>
+        <path class="ct" pathLength="1" d="M26 0v22l14 14h28"/>
+      </g>
+      <g fill="url(#ctGrad)">
+        <circle class="pad" cx="46" cy="82" r="4"/>
+        <rect class="pad" x="62" y="30" width="10" height="10" rx="3"/>
+      </g>
+    </svg>
+    <svg class="circuit c-bl" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <g stroke="url(#ctGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path class="ct" pathLength="1" d="M240 22h-58l-20 20v50l-18 18H92"/>
+        <path class="ct" pathLength="1" d="M240 82h-32l-16 16v62l-16 16h-44"/>
+        <path class="ct" pathLength="1" d="M212 240v-36l-16-16h-36"/>
+      </g>
+      <g fill="url(#ctGrad)">
+        <circle class="pad" cx="92" cy="110" r="5"/>
+        <circle class="pad" cx="132" cy="176" r="5"/>
+        <circle class="pad" cx="160" cy="188" r="4"/>
+        <rect class="pad" x="196" y="15" width="13" height="13" rx="3.5"/>
+      </g>
+      <circle class="node" cx="212" cy="238" r="4" fill="url(#ctGrad)"/>
+    </svg>
+    <svg class="circuit c-br" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <g stroke="url(#ctGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="ct" pathLength="1" d="M0 36h30l16 16v30"/>
+        <path class="ct" pathLength="1" d="M26 0v22l14 14h28"/>
+      </g>
+      <g fill="url(#ctGrad)">
+        <circle class="pad" cx="46" cy="82" r="4"/>
+        <rect class="pad" x="62" y="30" width="10" height="10" rx="3"/>
+      </g>
+    </svg>
+  </div>
   <main class="app">
     <header class="topbar" id="topbar"></header>
 
@@ -34,7 +88,7 @@
       <div class="avatar enter" style="--i:0">
         <span class="wave"></span><span class="wave"></span><span class="wave"></span>
         <span class="ring"></span>
-        <div class="logo"><span data-l="logoText">NG</span><small>ONLINE</small></div>
+        <div class="logo"><img src="assets/img/logo.png" alt="" width="320" height="320"></div>
       </div>
       <h1 class="enter" style="--i:1" data-l="name">Next GEN Online Services</h1>
       <p class="alt-name enter" style="--i:2" data-alt="name">নেক্সট জিইএন অনলাইন সার্ভিসেস</p>
@@ -114,7 +168,7 @@
       <div class="flip" id="flip">
         <button type="button" class="flip-btn" aria-pressed="false" data-i18n-aria="home.flip">
           <span class="face face-front">
-            <span class="face-top"><span class="logo-mini" data-l="logoText">NG</span><span data-icon="nfc" class="nfc-mark"></span></span>
+            <span class="face-top"><span class="logo-mini"><img src="assets/img/logo.png" alt="" width="320" height="320"></span><span data-icon="nfc" class="nfc-mark"></span></span>
             <span class="face-bottom"><strong data-l="name"></strong><span data-l="tagline"></span><span data-l="phoneDisplay"></span></span>
           </span>
           <span class="face face-back">

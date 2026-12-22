@@ -71,11 +71,21 @@ python3 -m http.server 8080 --directory site
    ek line me Tarapur). Dusre tarah ke business ke liye inhe dobara likhna padega.
 2. `site/*.html` ke `<head>` me `Next GEN Online Services` ko find & replace karo
    (title aur WhatsApp preview ke liye).
-3. `site/assets/img/` ke icons/`og.png` aur `site/manifest.webmanifest` ka naam badlo.
+3. `site/assets/img/logo.png` me apna logo rakho (sab jagah — hero, card, topbar, icons — yahi dikhta hai),
+   phir `render-logo.mjs` chala ke `icon-*.png`/`og.png` regenerate karo. `site/manifest.webmanifest` ka naam bhi badlo.
 4. Apni branding: `config.js` me `poweredBy: { name: 'Aapka brand', url: '...' }`.
 
 **Google Place ID:** Google par "Place ID Finder" search karo, business ka naam daalo aur
 ID ko `maps.placeId` me paste karo. Map ke liye `maps.cid` bhi chahiye.
+
+## Scan/tap tracking (Google Sheet)
+
+Jab bhi koi NFC card tap kare ya QR scan kare, har page-open ki detail (time, page,
+phone/browser, referrer) aapki Google Sheet me chali jaati hai. Ye free hai — sirf
+Google Apps Script lagta hai. **Poora setup: [GOOGLE-SHEET-SETUP.md](GOOGLE-SHEET-SETUP.md).**
+
+- Sheet ka Apps Script web-app URL `site/assets/js/config.js` me `sheetEndpoint` paste karo.
+- `sheetEndpoint: ''` (khaali) = tracking band.
 
 ## Zaruri baatein
 
@@ -89,8 +99,10 @@ ID ko `maps.placeId` me paste karo. Map ke liye `maps.cid` bhi chahiye.
 
 ## Backend kab chahiye?
 
-Sirf tab jab: card ke taps ki ginti/analytics, client khud price badle (admin panel),
-enquiry/review database me save karni ho, ya bahut saare clients ek dashboard se chalane ho.
+Card ke taps ki logging ab built-in Google Sheet tracking se ho jaati hai
+([GOOGLE-SHEET-SETUP.md](GOOGLE-SHEET-SETUP.md)). Backend tab chahiye jab: real-time
+dashboard chahiye ho, client khud price badle (admin panel), enquiry/review database me
+save karni ho, ya bahut saare clients ek dashboard se chalane ho.
 Iske liye Supabase jaisa service lagaya ja sakta hai.
 
 ## Licenses
