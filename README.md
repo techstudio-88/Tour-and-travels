@@ -40,6 +40,15 @@ Review `site/assets/js/reviews/` me likhe hain: `en.js`, `bn.js`, `hi.js`. Har f
 python3 -m http.server 8080 --directory site
 ```
 
+## Vercel par daalna
+
+- Repo Vercel se connect karo. `vercel.json` pehle se set hai, wahi `site/` folder ko publish karwata hai.
+- Live (Production) link `main` branch se banta hai, isliye badlav `main` me merge hone chahiye.
+- NFC card me sirf production domain likho (jaise `https://tour-and-travels-seven.vercel.app`),
+  kisi ek deploy ka lamba link nahi.
+- Vercel ki free (Hobby) plan sirf non-commercial use ke liye hai. Client ki business site ke liye
+  Vercel Pro lo, ya Netlify use karo.
+
 ## Netlify par daalna
 
 - **Aasaan tarika:** https://app.netlify.com/drop par `site` folder drag karo.
@@ -50,7 +59,7 @@ python3 -m http.server 8080 --directory site
 ## NFC card me link likhna
 
 1. Phone me **NFC Tools** app kholo → *Write* → *Add a record* → *URL/URI*.
-2. Apna Netlify link daalo → *Write* → card phone ke peeche lagao.
+2. Apna live link daalo → *Write* → card phone ke peeche lagao.
 3. Kisi dusre phone se tap karke test karo.
 4. *Lock tag* tabhi karo jab link final ho. Lock ke baad badal nahi sakte.
 
