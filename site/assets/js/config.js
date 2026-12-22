@@ -7,6 +7,12 @@
 window.CLIENT = {
   name: { en: 'Next GEN Online Services', bn: 'নেক্সট জিইএন অনলাইন সার্ভিসেস' },
   logoText: 'NG',
+  logoImg: 'assets/img/logo.png',
+
+  // Har scan/tap (page open) ki detail Google Sheet me chali jaati hai.
+  // Setup ke liye GOOGLE-SHEET-SETUP.md dekho — Apps Script ka /exec URL yahan
+  // paste karo. Khaali '' = tracking band.
+  sheetEndpoint: '',
   category: { en: 'Online Service Centre', bn: 'অনলাইন সার্ভিস সেন্টার' },
   tagline: { en: 'Online & government work, all in one place', bn: 'সব অনলাইন ও সরকারি কাজ, এক জায়গায়' },
 

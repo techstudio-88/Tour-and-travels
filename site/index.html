@@ -16,9 +16,9 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/boot.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=1222">
+  <script src="assets/js/config.js?v=1222"></script>
+  <script src="assets/js/boot.js?v=1222"></script>
 </head>
 <body data-page="home">
   <div class="splash" id="splash" aria-hidden="true">
@@ -26,7 +26,55 @@
     <b data-i18n="splash.title">Connected!</b>
     <p id="splashSub"></p>
   </div>
-  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <linearGradient id="ctGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0079c4"/><stop offset=".55" stop-color="#0f8fd0"/><stop offset="1" stop-color="#00a866"/>
+      </linearGradient>
+    </defs></svg>
+    <svg class="circuit c-tr" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <g stroke="url(#ctGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path class="ct" pathLength="1" d="M240 36h-42l-18 18v26"/>
+        <path class="ct" pathLength="1" d="M240 88h-26l-14 14"/>
+      </g>
+      <g fill="url(#ctGrad)">
+        <circle class="pad" cx="180" cy="80" r="4.5"/>
+        <circle class="pad" cx="200" cy="102" r="3.5"/>
+        <rect class="pad" x="212" y="30" width="10" height="10" rx="3"/>
+      </g>
+      <circle class="node" cx="238" cy="36" r="3.5" fill="url(#ctGrad)"/>
+    </svg>
+    <svg class="circuit c-tl" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <g stroke="url(#ctGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path class="ct" pathLength="1" d="M0 30h22l12 12v14"/>
+      </g>
+      <g fill="url(#ctGrad)">
+        <circle class="pad" cx="34" cy="56" r="3.5"/>
+        <rect class="pad" x="12" y="24" width="9" height="9" rx="2.5"/>
+      </g>
+    </svg>
+    <svg class="circuit c-bl" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <g stroke="url(#ctGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path class="ct" pathLength="1" d="M240 36h-42l-18 18v26"/>
+        <path class="ct" pathLength="1" d="M240 88h-26l-14 14"/>
+      </g>
+      <g fill="url(#ctGrad)">
+        <circle class="pad" cx="180" cy="80" r="4.5"/>
+        <circle class="pad" cx="200" cy="102" r="3.5"/>
+        <rect class="pad" x="212" y="30" width="10" height="10" rx="3"/>
+      </g>
+      <circle class="node" cx="238" cy="36" r="3.5" fill="url(#ctGrad)"/>
+    </svg>
+    <svg class="circuit c-br" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <g stroke="url(#ctGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path class="ct" pathLength="1" d="M0 30h22l12 12v14"/>
+      </g>
+      <g fill="url(#ctGrad)">
+        <circle class="pad" cx="34" cy="56" r="3.5"/>
+        <rect class="pad" x="12" y="24" width="9" height="9" rx="2.5"/>
+      </g>
+    </svg>
+  </div>
   <main class="app">
     <header class="topbar" id="topbar"></header>
 
@@ -34,7 +82,21 @@
       <div class="avatar enter" style="--i:0">
         <span class="wave"></span><span class="wave"></span><span class="wave"></span>
         <span class="ring"></span>
-        <div class="logo"><span data-l="logoText">NG</span><small>ONLINE</small></div>
+        <span class="logo-circuit" aria-hidden="true"><svg class="circuit" viewBox="0 0 200 200" fill="none">
+          <g stroke="url(#ctGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path class="ct" pathLength="1" d="M144 56l14-14h22"/>
+            <path class="ct" pathLength="1" d="M56 144l-14 14H22"/>
+            <path class="ct" pathLength="1" d="M56 56L44 44H32"/>
+            <path class="ct" pathLength="1" d="M144 144l14 14h12"/>
+          </g>
+          <g fill="url(#ctGrad)">
+            <circle class="pad" cx="180" cy="42" r="3.5"/>
+            <circle class="pad" cx="22" cy="158" r="3.5"/>
+            <circle class="pad" cx="32" cy="44" r="2.8"/>
+            <circle class="pad" cx="170" cy="158" r="2.8"/>
+          </g>
+        </svg></span>
+        <div class="logo"><img src="assets/img/logo.png" alt="" width="320" height="320"></div>
       </div>
       <h1 class="enter" style="--i:1" data-l="name">Next GEN Online Services</h1>
       <p class="alt-name enter" style="--i:2" data-alt="name">নেক্সট জিইএন অনলাইন সার্ভিসেস</p>
@@ -114,7 +176,7 @@
       <div class="flip" id="flip">
         <button type="button" class="flip-btn" aria-pressed="false" data-i18n-aria="home.flip">
           <span class="face face-front">
-            <span class="face-top"><span class="logo-mini" data-l="logoText">NG</span><span data-icon="nfc" class="nfc-mark"></span></span>
+            <span class="face-top"><span class="logo-mini"><img src="assets/img/logo.png" alt="" width="320" height="320"></span><span data-icon="nfc" class="nfc-mark"></span></span>
             <span class="face-bottom"><strong data-l="name"></strong><span data-l="tagline"></span><span data-l="phoneDisplay"></span></span>
           </span>
           <span class="face face-back">
@@ -132,10 +194,10 @@
     </section>
     <footer id="footer"></footer>
   </main>
-  <script src="assets/js/vendor/qrcode.js"></script>
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/icons.js"></script>
-  <script src="assets/js/common.js"></script>
-  <script src="assets/js/home.js"></script>
+  <script src="assets/js/vendor/qrcode.js?v=1222"></script>
+  <script src="assets/js/i18n.js?v=1222"></script>
+  <script src="assets/js/icons.js?v=1222"></script>
+  <script src="assets/js/common.js?v=1222"></script>
+  <script src="assets/js/home.js?v=1222"></script>
 </body>
 </html>

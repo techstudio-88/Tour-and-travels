@@ -124,7 +124,7 @@
     if (top) {
       var left = page === 'home'
         ? '<span class="nfc-pill"><span class="nfc-dot"></span>' + window.icon('nfc') + '<span data-i18n="home.tap"></span></span>'
-        : '<a class="brand" href="index.html"><span class="logo-mini">' + App.esc(C.logoText) + '</span><span class="brand-name" data-l="name"></span></a>';
+        : '<a class="brand" href="index.html"><span class="logo-mini"><img src="' + App.esc(C.logoImg || 'assets/img/logo.png') + '" alt="" width="320" height="320"></span><span class="brand-name" data-l="name"></span></a>';
       top.innerHTML = left +
         '<div class="top-actions">' +
         '<button type="button" class="icon-btn lang-btn" id="btnLang"></button>' +
@@ -245,6 +245,18 @@
   };
 
   /* ---------- QR ---------- */
+  var brandLogoImg = null, brandLogoQ = [];
+  function whenBrandLogo(fn) {
+    if (!brandLogoImg) {
+      brandLogoImg = new Image();
+      brandLogoImg.onload = function () {
+        var q = brandLogoQ.slice(); brandLogoQ.length = 0;
+        q.forEach(function (f) { f(); });
+      };
+      brandLogoImg.src = C.logoImg || 'assets/img/logo.png';
+    }
+    if (brandLogoImg.complete && brandLogoImg.naturalWidth) fn(); else brandLogoQ.push(fn);
+  }
   App.drawQR = function (canvas, text, label) {
     var qrcode = window.qrcode;
     qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
@@ -290,11 +302,17 @@
       grad.addColorStop(0, '#6d4dff');
       grad.addColorStop(1, '#0ea5c6');
       round(o, o, box, box, box * 0.26, grad);
-      g.fillStyle = '#ffffff';
-      g.font = '800 ' + Math.round(box * (label.length > 2 ? 0.34 : 0.44)) + 'px "Jakarta", system-ui, sans-serif';
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillText(label, size / 2, size / 2 + box * 0.03);
+      if (brandLogoImg && brandLogoImg.complete && brandLogoImg.naturalWidth) {
+        var m = Math.round(box * 0.76);
+        g.drawImage(brandLogoImg, (size - m) / 2, (size - m) / 2, m, m);
+      } else {
+        g.fillStyle = '#ffffff';
+        g.font = '800 ' + Math.round(box * (label.length > 2 ? 0.34 : 0.44)) + 'px "Jakarta", system-ui, sans-serif';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText(label, size / 2, size / 2 + box * 0.03);
+        whenBrandLogo(function () { App.drawQR(canvas, text, label); });
+      }
     }
   };
 
@@ -371,7 +389,6 @@
   };
 
   /* ---------- opening hours ---------- */
-  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   function mins(hm) { var p = hm.split(':'); return +p[0] * 60 + +p[1]; }
   App.fmtTime = function (hm) {
     var m = mins(hm), h = Math.floor(m / 60), mm = m % 60;
@@ -384,12 +401,18 @@
     return clock + ' ' + (h < 12 ? 'AM' : 'PM');
   };
   App.nowInShop = function (date) {
+    // Din (day) numeric Y-M-D se nikalte hain — weekday naam ki string parsing
+    // kuch browsers me galat hoti thi ("Today" par galat din dikhta tha).
     var parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: C.hours.timeZone, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      timeZone: C.hours.timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
     }).formatToParts(date || new Date());
     var o = {};
     parts.forEach(function (p) { o[p.type] = p.value; });
-    return { day: DAYS.indexOf(o.weekday), mins: (+o.hour % 24) * 60 + +o.minute };
+    var h = +o.hour % 24;
+    if (o.dayPeriod) { h = +o.hour % 12; if (o.dayPeriod === 'PM') h += 12; }
+    var day = new Date(Date.UTC(+o.year, +o.month - 1, +o.day)).getUTCDay();
+    return { day: day, mins: h * 60 + +o.minute };
   };
   App.openStatus = function (date) {
     var now = App.nowInShop(date);
@@ -465,6 +488,27 @@
 
   App.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- scan/tap logging (Google Sheet) ---------- */
+  App.track = function () {
+    var ep = C.sheetEndpoint;
+    if (!ep || App.track.sent) return;
+    App.track.sent = true;
+    var body = JSON.stringify({
+      ts: new Date().toISOString(),
+      page: (location.pathname.split('/').pop() || 'index.html'),
+      lang: lang,
+      ref: document.referrer || '',
+      ua: navigator.userAgent,
+      screen: (window.screen ? screen.width + 'x' + screen.height : ''),
+      viewport: window.innerWidth + 'x' + window.innerHeight,
+      url: location.href
+    });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(ep, new Blob([body], { type: 'text/plain' }))) return;
+      fetch(ep, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {});
+    } catch (e) {}
+  };
+
   /* ---------- init ---------- */
   buildChrome();
   App.applyI18n();
@@ -473,6 +517,7 @@
   updateThemeButton();
   themeColor();
   renderStatus();
+  App.track();
   setInterval(renderStatus, 60000);
   App.onLang(renderStatus);
   App.reveal();
