@@ -400,19 +400,51 @@
     }
     return clock + ' ' + (h < 12 ? 'AM' : 'PM');
   };
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   App.nowInShop = function (date) {
-    // Din (day) numeric Y-M-D se nikalte hain — weekday naam ki string parsing
-    // kuch browsers me galat hoti thi ("Today" par galat din dikhta tha).
-    var parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: C.hours.timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-    }).formatToParts(date || new Date());
-    var o = {};
-    parts.forEach(function (p) { o[p.type] = p.value; });
-    var h = +o.hour % 24;
-    if (o.dayPeriod) { h = +o.hour % 12; if (o.dayPeriod === 'PM') h += 12; }
-    var day = new Date(Date.UTC(+o.year, +o.month - 1, +o.day)).getUTCDay();
-    return { day: day, mins: h * 60 + +o.minute };
+    // Din nikalne ke 3 tareeke (kuch browsers Intl me options tod dete hain):
+    //   1) numeric Y-M-D (locale-proof)  2) weekday naam  3) phone ka local time
+    // Kabhi throw nahi karta — hamesha koi na koi sahi jawab deta hai.
+    var d = date || new Date();
+    var day = -1, mins = -1;
+    function fromParts(o) {
+      if (day < 0) {
+        var y = parseInt(o.year, 10), mo = parseInt(o.month, 10), da = parseInt(o.day, 10);
+        if (y > 1970 && mo >= 1 && mo <= 12 && da >= 1 && da <= 31) {
+          day = new Date(Date.UTC(y, mo - 1, da)).getUTCDay();
+        }
+      }
+      if (day < 0 && o.weekday) {
+        var w = String(o.weekday).replace(/\./g, '').slice(0, 3).toLowerCase();
+        for (var i = 0; i < 7; i++) if (DAYS[i].toLowerCase() === w) { day = i; break; }
+      }
+      if (mins < 0) {
+        var h = parseInt(o.hour, 10);
+        if (!isNaN(h)) {
+          if (o.dayPeriod) { h = h % 12; if (String(o.dayPeriod).toUpperCase() === 'PM') h += 12; }
+          mins = (h % 24) * 60 + (parseInt(o.minute, 10) || 0);
+        }
+      }
+    }
+    function parts(opts) {
+      var o = {};
+      new Intl.DateTimeFormat('en-US', opts).formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+      fromParts(o);
+    }
+    try {
+      parts({
+        timeZone: C.hours.timeZone, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      });
+    } catch (e) {}
+    if (day < 0 || mins < 0) {
+      try {
+        parts({ timeZone: C.hours.timeZone, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+      } catch (e) {}
+    }
+    if (day < 0) day = d.getDay();
+    if (mins < 0) mins = d.getHours() * 60 + d.getMinutes();
+    return { day: day, mins: mins };
   };
   App.openStatus = function (date) {
     var now = App.nowInShop(date);
@@ -430,7 +462,7 @@
         var time = App.fmtTime(week[d][0]);
         return {
           open: false, label: App.t('st.closed'),
-          detail: i === 1 ? App.t('st.opensTomorrow', { time: time }) : App.t('st.opensDay', { day: App.t('day.' + d), time: time })
+          detail: i === 1 ? App.t('st.opensTomorrow', { day: App.t('day.' + d), time: time }) : App.t('st.opensDay', { day: App.t('day.' + d), time: time })
         };
       }
     }
