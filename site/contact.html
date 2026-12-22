@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact · Next GEN Online Services</title>
+  <meta name="description" content="Call, WhatsApp, Instagram, address, map and opening hours.">
+  <meta name="theme-color" content="#080b1a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Next GEN Online Services">
+  <meta property="og:description" content="Call, WhatsApp, Instagram, address, map and opening hours.">
+  <meta property="og:image" content="/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/boot.js"></script>
+</head>
+<body data-page="contact">
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <main class="app">
+    <header class="topbar" id="topbar"></header>
+    <div class="page-head enter">
+      <h1 data-i18n="ct.title">Get in touch</h1>
+      <p data-i18n="ct.sub">Call, message or visit us</p>
+    </div>
+    <div class="contact-grid">
+      <a class="btn btn-call enter" style="--i:1" data-link="call"><span data-icon="phone-call"></span><span data-i18n="a.call">Call now</span><small data-l="phoneDisplay"></small></a>
+      <a class="btn btn-wa enter" style="--i:2" data-link="whatsapp"><span data-icon="whatsapp"></span><span data-i18n="a.whatsapp">WhatsApp</span><small data-l="phoneDisplay"></small></a>
+      <a class="btn btn-insta enter" style="--i:3" data-link="instagram"><span data-icon="instagram"></span><span data-i18n="tile.insta">Instagram</span><small data-l="instagramHandle"></small></a>
+      <button type="button" class="btn btn-ghost enter" style="--i:4" data-act="save-contact"><span data-icon="user-round-plus"></span><span data-i18n="a.save">Save contact</span></button>
+    </div>
+
+    <section class="card section reveal">
+      <h2 class="section-title" data-i18n="ct.address">Address</h2>
+      <div class="info-row" style="margin-top:10px"><span data-icon="map-pin"></span><p data-l="address"></p></div>
+      <div class="map"><iframe id="map" title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="row gap" style="margin-top:12px">
+        <a class="btn btn-primary" style="flex:1" data-link="maps"><span data-icon="navigation"></span><span data-i18n="ct.dir">Get directions</span></a>
+        <button type="button" class="btn btn-ghost" id="copyAddr" data-i18n-aria="c.copy"><span data-icon="copy"></span></button>
+      </div>
+    </section>
+
+    <section class="card section reveal">
+      <div class="section-head"><h2 class="section-title" data-i18n="ct.hours">Opening hours</h2><span data-status></span></div>
+      <ul class="hours-list" id="hours"></ul>
+    </section>
+
+    <section class="card section reveal">
+      <h2 class="section-title" data-i18n="ct.formTitle">Send an enquiry</h2>
+      <p class="muted" style="font-size:13px;margin:4px 0 12px" data-i18n="ct.formSub">Opens WhatsApp with your message ready</p>
+      <form class="form" id="enquiry" novalidate>
+        <label><span data-i18n="ct.name">Your name</span><input class="input" name="name" autocomplete="name" maxlength="60" required></label>
+        <label><span data-i18n="ct.service">Service needed</span><select class="input" name="service" id="svcSelect"></select></label>
+        <label><span data-i18n="ct.message">Message (optional)</span><textarea class="input" name="msg" maxlength="500"></textarea></label>
+        <button class="btn btn-wa btn-block" type="submit"><span data-icon="whatsapp"></span><span data-i18n="ct.send">Send on WhatsApp</span></button>
+      </form>
+    </section>
+    <footer id="footer"></footer>
+  </main>
+  <script src="assets/js/vendor/qrcode.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/contact.js"></script>
+</body>
+</html>

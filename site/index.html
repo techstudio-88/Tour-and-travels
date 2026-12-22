@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Next GEN Online Services – Online Service Centre, Tarapur</title>
+  <meta name="description" content="Call, WhatsApp, pay by UPI, see rates, get directions and leave a Google review.">
+  <meta name="theme-color" content="#080b1a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Next GEN Online Services">
+  <meta property="og:description" content="Call, WhatsApp, pay by UPI, see rates, get directions and leave a Google review.">
+  <meta property="og:image" content="/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/boot.js"></script>
+</head>
+<body data-page="home">
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-core"><i></i><i></i><i></i><span data-icon="nfc"></span></div>
+    <b data-i18n="splash.title">Connected!</b>
+    <p id="splashSub"></p>
+  </div>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <main class="app">
+    <header class="topbar" id="topbar"></header>
+
+    <section class="hero">
+      <div class="avatar enter" style="--i:0">
+        <span class="wave"></span><span class="wave"></span><span class="wave"></span>
+        <span class="ring"></span>
+        <div class="logo"><span data-l="logoText">NG</span><small>ONLINE</small></div>
+      </div>
+      <h1 class="enter" style="--i:1" data-l="name">Next GEN Online Services</h1>
+      <p class="alt-name enter" style="--i:2" data-alt="name">নেক্সট জিইএন অনলাইন সার্ভিসেস</p>
+      <span class="cat enter" style="--i:3"><span data-icon="store"></span><span data-l="category">Online Service Centre</span></span>
+      <div class="hero-meta enter" style="--i:4">
+        <span data-status></span>
+        <a class="chip-static" data-link="maps"><span data-icon="map-pin"></span><span data-l="area">Tarapur, West Bengal</span></a>
+      </div>
+      <p class="typer enter" style="--i:5"><span data-i18n="home.weDo">We help with</span> <b class="grad-text" id="typer"></b><span class="caret" aria-hidden="true"></span></p>
+    </section>
+
+    <div class="cta">
+      <button type="button" class="btn btn-primary btn-shine btn-save enter" style="--i:6" data-act="save-contact"><span data-icon="user-round-plus"></span><span data-i18n="a.save">Save contact</span></button>
+      <a class="btn btn-call enter" style="--i:7" data-link="call"><span data-icon="phone"></span><span data-i18n="a.call">Call now</span></a>
+      <a class="btn btn-wa enter" style="--i:8" data-link="whatsapp"><span data-icon="whatsapp"></span><span data-i18n="a.whatsapp">WhatsApp</span></a>
+    </div>
+
+    <section class="section card rate-card enter" style="--i:9">
+      <h2 data-i18n="home.rateTitle">Loved our service?</h2>
+      <p data-i18n="home.rateSub">Tap a star – your review writes itself</p>
+      <div class="mini-stars" id="miniStars"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2 class="section-title" data-i18n="home.quick">Quick actions</h2></div>
+      <div class="tiles">
+        <a class="tile t-pay reveal" href="pay.html">
+          <span class="bubble"><span data-icon="indian-rupee"></span></span>
+          <span class="go"><span data-icon="arrow-right"></span></span>
+          <b data-i18n="tile.pay">Pay via UPI</b>
+          <small data-i18n="tile.paySub">PhonePe · GPay · Paytm</small>
+        </a>
+        <a class="tile t-rates reveal" href="services.html">
+          <span class="bubble"><span data-icon="receipt-indian-rupee"></span></span>
+          <span class="go"><span data-icon="arrow-right"></span></span>
+          <b data-i18n="tile.rates">Rate list</b>
+          <small id="ratesSub"></small>
+        </a>
+        <a class="tile t-dir reveal" data-link="maps">
+          <span class="bubble"><span data-icon="navigation"></span></span>
+          <span class="go"><span data-icon="arrow-right"></span></span>
+          <b data-i18n="tile.dir">Directions</b>
+          <small data-i18n="tile.dirSub">Open in Google Maps</small>
+        </a>
+        <a class="tile t-insta reveal" data-link="instagram">
+          <span class="bubble"><span data-icon="instagram"></span></span>
+          <span class="go"><span data-icon="arrow-right"></span></span>
+          <b data-i18n="tile.insta">Instagram</b>
+          <small data-l="instagramHandle">@alok.sarkar18</small>
+        </a>
+        <a class="tile t-review reveal" href="review.html">
+          <span class="bubble"><span data-icon="google"></span></span>
+          <span class="go"><span data-icon="arrow-right"></span></span>
+          <b data-i18n="tile.review">Google review</b>
+          <small data-i18n="tile.reviewSub">Done in 10 seconds</small>
+        </a>
+        <a class="tile t-web reveal" data-link="website">
+          <span class="bubble"><span data-icon="globe"></span></span>
+          <span class="go"><span data-icon="arrow-right"></span></span>
+          <b data-i18n="tile.web">Website</b>
+          <small data-i18n="tile.webSub">Visit our website</small>
+        </a>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="home.popular">Popular services</h2>
+        <a class="link-more" href="services.html"><span data-i18n="home.viewAll">View all</span><span data-icon="chevron-right"></span></a>
+      </div>
+      <div class="marquee"><div class="marquee-track" id="mq1"></div></div>
+      <div class="marquee rev"><div class="marquee-track" id="mq2"></div></div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head"><h2 class="section-title" data-i18n="home.card">Digital visiting card</h2></div>
+      <div class="flip" id="flip">
+        <button type="button" class="flip-btn" aria-pressed="false" data-i18n-aria="home.flip">
+          <span class="face face-front">
+            <span class="face-top"><span class="logo-mini" data-l="logoText">NG</span><span data-icon="nfc" class="nfc-mark"></span></span>
+            <span class="face-bottom"><strong data-l="name"></strong><span data-l="tagline"></span><span data-l="phoneDisplay"></span></span>
+          </span>
+          <span class="face face-back">
+            <canvas id="cardQR"></canvas>
+            <span class="face-info"><strong data-i18n="home.scanOpen">Scan to open</strong><span id="cardUrl"></span></span>
+          </span>
+        </button>
+      </div>
+      <p class="flip-hint"><span data-icon="rotate-3d"></span><span data-i18n="home.flip">Tap the card to flip it</span></p>
+    </section>
+
+    <section class="section card reveal">
+      <div class="section-head"><h2 class="section-title" data-i18n="home.hours">Opening hours</h2><span data-status></span></div>
+      <ul class="hours-list" id="hours"></ul>
+    </section>
+    <footer id="footer"></footer>
+  </main>
+  <script src="assets/js/vendor/qrcode.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

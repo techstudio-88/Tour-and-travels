@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found · Next GEN Online Services</title>
+  <meta name="description" content="Page not found">
+  <meta name="theme-color" content="#080b1a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Next GEN Online Services">
+  <meta property="og:description" content="Page not found">
+  <meta property="og:image" content="/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/boot.js"></script>
+</head>
+<body data-page="404">
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <main class="app nf">
+    <p class="big grad-text">404</p>
+    <h1 data-i18n="nf.title">Page not found</h1>
+    <p class="muted" data-i18n="nf.sub">This link doesn’t exist.</p>
+    <a class="btn btn-primary" href="/"><span data-icon="house"></span><span data-i18n="nf.home">Go to home</span></a>
+  </main>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/icons.js"></script>
+  <script>
+    (function () {
+      var l = document.documentElement.lang === 'bn' ? 'bn' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(function (e) { e.textContent = window.I18N[l][e.getAttribute('data-i18n')]; });
+      document.querySelectorAll('[data-icon]').forEach(function (e) { e.outerHTML = window.icon(e.getAttribute('data-icon')); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rate list · Next GEN Online Services</title>
+  <meta name="description" content="PAN, Voter, Aadhaar print, Xerox, certificates and government scheme forms – with prices.">
+  <meta name="theme-color" content="#080b1a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Next GEN Online Services">
+  <meta property="og:description" content="PAN, Voter, Aadhaar print, Xerox, certificates and government scheme forms – with prices.">
+  <meta property="og:image" content="/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/boot.js"></script>
+</head>
+<body data-page="rates">
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <main class="app">
+    <header class="topbar" id="topbar"></header>
+    <div class="page-head enter">
+      <h1 data-i18n="sv.title">Rate list</h1>
+      <p data-i18n="sv.sub">Add services to get an instant estimate</p>
+    </div>
+    <div class="search enter" style="--i:1"><span data-icon="search"></span><input type="search" id="q" data-i18n-ph="sv.search" data-i18n-aria="sv.search" autocomplete="off" enterkeyhint="search"></div>
+    <div class="tabs" id="tabs"></div>
+    <div id="list"></div>
+    <div class="empty card" id="empty" hidden>
+      <p data-i18n="sv.none">Nothing found. Ask us on WhatsApp!</p>
+      <a class="btn btn-wa" id="askWa" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span data-i18n="sv.ask">Ask on WhatsApp</span></a>
+    </div>
+    <div class="foot-note"><span data-icon="info"></span><span data-i18n="sv.note">Prices are approximate.</span></div>
+    <footer id="footer"></footer>
+  </main>
+  <div class="cart-bar" id="cartBar" inert>
+    <div><small id="cartCount"></small><strong id="cartTotal"></strong></div>
+    <button type="button" class="btn btn-sm" id="cartView"><span data-icon="receipt-indian-rupee"></span><span data-i18n="cart.view">View estimate</span></button>
+  </div>
+  <script src="assets/js/vendor/qrcode.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/services.js"></script>
+</body>
+</html>
