@@ -78,6 +78,14 @@ python3 -m http.server 8080 --directory site
 **Google Place ID:** Google par "Place ID Finder" search karo, business ka naam daalo aur
 ID ko `maps.placeId` me paste karo. Map ke liye `maps.cid` bhi chahiye.
 
+## Admin panel (client khud badle)
+
+`/admin` kholein → password daalein (default: `codvex.dev`) → details, links, WhatsApp
+group, UPI, hours, pricing/services (add/edit/delete), typing words — sab kuch Save
+karte hi live ho jaata hai. Data Supabase me jaata hai (config.js me `remote`); koi
+account nahi chahiye, sirf password. Password badalne ke liye Supabase ke
+`save_site_config` function me string badlein.
+
 ## Scan/tap tracking (Google Sheet)
 
 Jab bhi koi NFC card tap kare ya QR scan kare, har page-open ki detail (time, page,

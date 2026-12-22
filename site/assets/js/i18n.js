@@ -23,6 +23,7 @@ window.I18N = {
     'tile.dir': 'Directions', 'tile.dirSub': 'Open in Google Maps',
     'tile.insta': 'Instagram', 'tile.review': 'Google review', 'tile.reviewSub': 'Done in 10 seconds',
     'tile.web': 'Website', 'tile.webSub': 'Visit our website',
+    'tile.group': 'WhatsApp group', 'tile.groupSub': 'Join our group', 'a.joinGroup': 'Join group',
     'home.popular': 'Popular services', 'home.viewAll': 'View all', 'home.card': 'Digital visiting card',
     'home.flip': 'Tap the card to flip it', 'home.scanOpen': 'Scan to open', 'home.hours': 'Opening hours',
 
@@ -93,6 +94,7 @@ window.I18N = {
     'tile.dir': 'রাস্তা দেখুন', 'tile.dirSub': 'Google Maps-এ খুলুন',
     'tile.insta': 'ইনস্টাগ্রাম', 'tile.review': 'গুগল রিভিউ', 'tile.reviewSub': '১০ সেকেন্ডে হয়ে যাবে',
     'tile.web': 'ওয়েবসাইট', 'tile.webSub': 'আমাদের ওয়েবসাইট দেখুন',
+    'tile.group': 'WhatsApp গ্রুপ', 'tile.groupSub': 'আমাদের গ্রুপে যোগদিন', 'a.joinGroup': 'গ্রুপে যোগ দিন',
     'home.popular': 'জনপ্রিয় পরিষেবা', 'home.viewAll': 'সব দেখুন', 'home.card': 'ডিজিটাল ভিজিটিং কার্ড',
     'home.flip': 'কার্ড উল্টাতে ট্যাপ করুন', 'home.scanOpen': 'খুলতে স্ক্যান করুন', 'home.hours': 'খোলার সময়',
 

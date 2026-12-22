@@ -13,6 +13,16 @@ window.CLIENT = {
   // Setup ke liye GOOGLE-SHEET-SETUP.md dekho — Apps Script ka /exec URL yahan
   // paste karo. Khaali '' = tracking band.
   sheetEndpoint: '',
+
+  // WhatsApp group (home + contact par "Join group" button). Khaali '' = button chhup jaata hai.
+  whatsappGroup: 'https://chat.whatsapp.com/KlHuahgxL3FLJjORgdoWsG?s=sh&p=a&iam=2',
+
+  // Admin panel (/admin) ka database — yahan se client ki saved details aati hain.
+  // Ise mat badlo. Admin password: admin page par login hota hai.
+  remote: {
+    url: 'https://fngachxdcmaqrfhxeape.supabase.co',
+    key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZuZ2FjaHhkY21hcXJmaHhlYXBlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NTMwNDMsImV4cCI6MjExMzUyOTA0M30.TMN_N-msCI7mhnH0UmCD-gK6Z8_O1sEnQKn2TadZEY8'
+  },
   category: { en: 'Online Service Centre', bn: 'অনলাইন সার্ভিস সেন্টার' },
   tagline: { en: 'Online & government work, all in one place', bn: 'সব অনলাইন ও সরকারি কাজ, এক জায়গায়' },
 

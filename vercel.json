@@ -3,6 +3,7 @@
   "framework": null,
   "buildCommand": "[ -z \"$VERCEL_PROJECT_PRODUCTION_URL\" ] || sed -i \"s|content=\\\"/assets/img/og.png\\\"|content=\\\"https://$VERCEL_PROJECT_PRODUCTION_URL/assets/img/og.png\\\"|\" site/*.html",
   "outputDirectory": "site",
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/assets/fonts/(.*)",

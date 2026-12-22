@@ -14,3 +14,6 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+[build.processing.html]
+  pretty_urls = true
