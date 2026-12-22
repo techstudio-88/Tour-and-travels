@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin · Next GEN Online Services</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080b1a">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css?v=1224">
+  <link rel="stylesheet" href="assets/css/admin.css?v=1224">
+  <script src="assets/js/config.js?v=1224"></script>
+  <script src="assets/js/icons.js?v=1224"></script>
+</head>
+<body class="admin">
+
+  <!-- login -->
+  <div class="login-wrap" id="loginWrap">
+    <div class="login-card card" id="loginCard">
+      <div class="logo-lock" id="lockIcon"></div>
+      <h1>Site Admin</h1>
+      <p>Apni site ki details, links, pricing aur products<br>yahan se badlein — koi coding nahi.</p>
+      <input class="input" type="password" id="pw" placeholder="Password" autocomplete="current-password" enterkeyhint="go">
+      <button class="btn btn-primary btn-shine btn-block" id="loginBtn" type="button">Unlock</button>
+      <p class="login-err" id="loginErr"></p>
+    </div>
+  </div>
+
+  <!-- admin -->
+  <div class="admin-wrap" id="adminWrap" hidden>
+    <header class="admin-top">
+      <span class="brand-mark"><img src="assets/img/logo.png" alt=""><b>Site Admin</b></span>
+      <div class="admin-top-actions">
+        <span class="save-note" id="saveNote"><span class="dot"></span><span id="saveNoteText">All changes saved</span></span>
+        <a class="icon-btn" href="./" target="_blank" rel="noopener" aria-label="Open site" id="openSite"></a>
+        <button class="btn btn-primary btn-sm" id="saveBtn" type="button">Save</button>
+      </div>
+    </header>
+
+    <!-- DETAILS -->
+    <section class="tab" data-tab="details">
+      <div class="card">
+        <h2><span class="ic-wrap" data-icon="store"></span>Business details</h2>
+        <div class="f-grid">
+          <label class="f"><span>Name (English)</span><input class="input" data-path="name.en"></label>
+          <label class="f"><span>Name (Bangla)</span><input class="input" data-path="name.bn"></label>
+          <label class="f"><span>Category (English)</span><input class="input" data-path="category.en"></label>
+          <label class="f"><span>Category (Bangla)</span><input class="input" data-path="category.bn"></label>
+        </div>
+        <label class="f"><span>Tagline (English)</span><input class="input" data-path="tagline.en"></label>
+        <label class="f"><span>Tagline (Bangla)</span><input class="input" data-path="tagline.bn"></label>
+        <div class="f-grid">
+          <label class="f"><span>Area (English)</span><input class="input" data-path="area.en"></label>
+          <label class="f"><span>Area (Bangla)</span><input class="input" data-path="area.bn"></label>
+        </div>
+        <label class="f"><span>Address (English)</span><textarea class="input" rows="2" data-path="address.en"></textarea></label>
+        <label class="f"><span>Address (Bangla)</span><textarea class="input" rows="2" data-path="address.bn"></textarea></label>
+      </div>
+      <div class="card">
+        <h2><span class="ic-wrap" data-icon="phone"></span>Phone &amp; WhatsApp</h2>
+        <div class="f-grid">
+          <label class="f"><span>Phone (with +91)</span><input class="input" data-path="phone" inputmode="tel"></label>
+          <label class="f"><span>Phone (display)</span><input class="input" data-path="phoneDisplay"></label>
+        </div>
+        <label class="f"><span>WhatsApp number (digits only, with 91)</span><input class="input" data-path="whatsapp" inputmode="numeric"></label>
+      </div>
+    </section>
+
+    <!-- LINKS -->
+    <section class="tab" data-tab="links" hidden>
+      <div class="card">
+        <h2><span class="ic-wrap" data-icon="globe"></span>Links</h2>
+        <label class="f"><span>WhatsApp group link</span><input class="input" data-path="whatsappGroup" placeholder="https://chat.whatsapp.com/..."></label>
+        <div class="f-grid">
+          <label class="f"><span>Instagram link</span><input class="input" data-path="instagram"></label>
+          <label class="f"><span>Instagram handle</span><input class="input" data-path="instagramHandle"></label>
+        </div>
+        <label class="f"><span>Website link</span><input class="input" data-path="website" placeholder="https://... (khaali = button chhup jaata hai)"></label>
+      </div>
+      <div class="card">
+        <h2><span class="ic-wrap" data-icon="map-pin"></span>Google Maps</h2>
+        <label class="f"><span>Maps link</span><input class="input" data-path="maps.link"></label>
+        <div class="f-grid">
+          <label class="f"><span>CID</span><input class="input" data-path="maps.cid"></label>
+          <label class="f"><span>Place ID</span><input class="input" data-path="maps.placeId"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="ic-wrap" data-icon="indian-rupee"></span>UPI</h2>
+        <div class="f-grid">
+          <label class="f"><span>UPI ID</span><input class="input" data-path="upi.id"></label>
+          <label class="f"><span>Payee name</span><input class="input" data-path="upi.payeeName"></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- RATES -->
+    <section class="tab" data-tab="rates" hidden>
+      <div class="card">
+        <h2><span class="ic-wrap" data-icon="receipt-indian-rupee"></span>Services &amp; pricing</h2>
+        <p class="section-note">Category chunein, phir kisi bhi service par tap karke uska naam/daam badlein. Naya product jodne ke liye "+ Service" dabayein.</p>
+        <div class="svc-cats" id="svcCats"></div>
+        <div id="catEdit"></div>
+        <div id="svcList"></div>
+        <button class="btn btn-ghost btn-block" id="addSvc" type="button" style="margin-top:10px"><span data-icon="plus"></span><span>Add service</span></button>
+        <button class="btn btn-ghost btn-block" id="addCat" type="button" style="margin-top:8px"><span data-icon="layers"></span><span>Add category</span></button>
+      </div>
+    </section>
+
+    <!-- HOURS -->
+    <section class="tab" data-tab="hours" hidden>
+      <div class="card">
+        <h2><span class="ic-wrap" data-icon="clock"></span>Opening hours</h2>
+        <p class="section-note">Band din ke liye "Closed" tick karein.</p>
+        <div id="hoursList"></div>
+      </div>
+      <div class="card">
+        <h2><span class="ic-wrap" data-icon="indian-rupee"></span>Quick amounts (UPI page)</h2>
+        <label class="f"><span>Amounts (comma se alag)</span><input class="input" data-path="__quick" id="quickAmts"></label>
+      </div>
+    </section>
+
+    <!-- MORE -->
+    <section class="tab" data-tab="more" hidden>
+      <div class="card">
+        <h2><span class="ic-wrap" data-icon="sparkles"></span>Home page typing words</h2>
+        <p class="section-note">Home page par "We help with ..." ke baad ye shabd type hote hain — ek line me ek shabd.</p>
+        <label class="f"><span>Words (English) — ek per line</span><textarea class="input" rows="4" id="hlEn"></textarea></label>
+        <label class="f"><span>Words (Bangla) — ek per line</span><textarea class="input" rows="4" id="hlBn"></textarea></label>
+      </div>
+      <div class="card">
+        <h2><span class="ic-wrap" data-icon="scan-line"></span>Tracking &amp; advanced</h2>
+        <label class="f"><span>Google Sheet endpoint (scan tracking)</span><input class="input" data-path="sheetEndpoint" placeholder="https://script.google.com/macros/s/.../exec"></label>
+        <div class="f-grid">
+          <label class="f"><span>Powered-by name (optional)</span><input class="input" data-path="poweredBy.name"></label>
+          <label class="f"><span>Powered-by link</span><input class="input" data-path="poweredBy.url"></label>
+        </div>
+        <label class="f"><span>Default language</span>
+          <select class="input" data-path="defaultLang">
+            <option value="auto">Auto (visitor ke phone se)</option>
+            <option value="en">English</option>
+            <option value="bn">Bangla</option>
+          </select>
+        </label>
+      </div>
+      <div class="card">
+        <h2><span class="ic-wrap" data-icon="info"></span>Yeh admin kaise kaam karta hai</h2>
+        <p class="section-note" style="margin:0">Save dabate hi details internet par update ho jaati hain — har visitor ko turant nayi details dikhti hain. Koi khata (account) nahi chahiye; sirf yeh password. Password badalna ho to developer se bolein.</p>
+      </div>
+    </section>
+
+    <div style="height:8px"></div>
+    <button class="btn btn-primary btn-shine btn-block" id="saveBtn2" type="button" style="min-height:52px"><span data-icon="check"></span><span>Save changes</span></button>
+    <p class="section-note center" style="margin-top:10px"><a href="./" target="_blank" rel="noopener" style="color:var(--c);font-weight:700">Site dekhein ↗</a> &nbsp;·&nbsp; <button class="linkish" id="logout" type="button" style="color:var(--bad)">Logout</button></p>
+  </div>
+
+  <!-- tabs -->
+  <nav class="admin-tabs" id="adminTabs" hidden>
+    <button type="button" data-tab="details"><span class="ic-wrap" data-icon="store"></span>Details</button>
+    <button type="button" data-tab="links"><span class="ic-wrap" data-icon="external-link"></span>Links</button>
+    <button type="button" data-tab="rates"><span class="ic-wrap" data-icon="receipt-indian-rupee"></span>Rates</button>
+    <button type="button" data-tab="hours"><span class="ic-wrap" data-icon="clock"></span>Hours</button>
+    <button type="button" data-tab="more"><span class="ic-wrap" data-icon="list-checks"></span>More</button>
+  </nav>
+
+  <script src="assets/js/admin.js?v=1224"></script>
+</body>
+</html>

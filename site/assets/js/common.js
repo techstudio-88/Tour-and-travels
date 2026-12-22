@@ -57,6 +57,7 @@
     var links = {
       call: 'tel:' + C.phone,
       whatsapp: App.waLink(App.t('wa.hello', { name: App.L(C.name) })),
+      whatsappGroup: C.whatsappGroup || '',
       instagram: C.instagram,
       maps: C.maps.link,
       website: C.website,
@@ -541,6 +542,38 @@
     } catch (e) {}
   };
 
+  /* ---------- remote config (admin panel se saved details) ---------- */
+  function mergeInto(target, src) {
+    Object.keys(src).forEach(function (k) {
+      if (k === 'remote') return;
+      if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k]) &&
+        target[k] && typeof target[k] === 'object' && !Array.isArray(target[k])) {
+        mergeInto(target[k], src[k]);
+      } else {
+        target[k] = src[k];
+      }
+    });
+  }
+  function refreshAll() {
+    App.applyI18n();
+    applyLinks();
+    updateLangButton();
+    renderStatus();
+    listeners.forEach(function (fn) { fn(lang); });
+  }
+  App.loadRemote = function () {
+    var R = C.remote;
+    if (!R || !R.url || !R.key || window.__noRemote) return;
+    fetch(R.url + '/rest/v1/site_config?select=data&id=eq.1', {
+      headers: { apikey: R.key, Authorization: 'Bearer ' + R.key }
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+      var data = rows && rows[0] && rows[0].data;
+      if (!data || typeof data !== 'object') return;
+      mergeInto(C, data);
+      refreshAll();
+    }).catch(function () {});
+  };
+
   /* ---------- init ---------- */
   buildChrome();
   App.applyI18n();
@@ -555,4 +588,5 @@
   App.reveal();
   document.querySelectorAll('[data-act="save-contact"]').forEach(function (b) { b.addEventListener('click', App.saveContact); });
   if (window.requestIdleCallback) requestIdleCallback(preloadPhoto); else setTimeout(preloadPhoto, 800);
+  App.loadRemote();
 })();
