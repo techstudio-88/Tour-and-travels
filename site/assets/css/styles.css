@@ -251,6 +251,7 @@ footer a { font-weight: 700; color: var(--text); }
 .t-pay { --tone: linear-gradient(135deg, #7c3aed, #c026d3); }
 .t-rates { --tone: linear-gradient(135deg, #f59e0b, #ef4444); }
 .t-dir { --tone: linear-gradient(135deg, #16a34a, #0d9488); }
+.t-printing { --tone: linear-gradient(135deg, #2563eb, #0ea5e9); }
 .t-insta { --tone: linear-gradient(130deg, #f58529, #dd2a7b 55%, #8134af); }
 .t-review { --tone: linear-gradient(135deg, #2563eb, #0ea5e9); }
 .t-web { --tone: linear-gradient(135deg, #475569, #6366f1); }
