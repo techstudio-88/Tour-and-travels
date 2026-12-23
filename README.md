@@ -118,3 +118,8 @@ Iske liye Supabase jaisa service lagaya ja sakta hai.
 Fonts: Plus Jakarta Sans, Hind Siliguri (SIL OFL, `site/assets/fonts/LICENSE.txt`).
 Icons: Lucide (ISC), Simple Icons (CC0). Brand logos unke maalikon ke trademark hain.
 QR: qrcode-generator by Kazuhiko Arase (MIT).
+
+## Screenshots & walkthrough
+
+- `media/walkthrough.mp4` — full mobile walkthrough (4:17): home, services, review, pay, contact, share, bangla, light theme, admin panel, 404.
+- `media/shots/` — 30 step-by-step screenshots (`01-home-hero` … `30-not-found`).
