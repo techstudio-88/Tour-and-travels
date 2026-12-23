@@ -59,6 +59,10 @@
       whatsapp: App.waLink(App.t('wa.hello', { name: App.L(C.name) })),
       whatsappGroup: C.whatsappGroup || '',
       instagram: C.instagram,
+      youtube: C.youtube || '',
+      facebook: C.facebook || '',
+      discord: C.discord || '',
+      telegram: C.telegram || '',
       maps: C.maps.link,
       website: C.website,
       review: App.reviewLink()

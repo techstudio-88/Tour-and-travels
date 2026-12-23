@@ -39,6 +39,10 @@ window.CLIENT = {
 
   instagram: 'https://www.instagram.com/alok.sarkar18?dmpr=Ymk0MzMybnZkZzE3',
   instagramHandle: '@alok.sarkar18',
+  youtube: 'https://youtube.com/@alkarff?si=MDkK29LCZ3tsbqLR',
+  facebook: 'https://www.facebook.com/share/1AMrpHhh3k/',
+  discord: 'https://discord.com/invite/byDcMbeW',
+  telegram: 'https://t.me/NextGenOnlineSarvice',
 
   // Khali '' chhodo to "Website" button chhup jayega
   website: 'https://zesty-creponne-c944e5.netlify.app/',
