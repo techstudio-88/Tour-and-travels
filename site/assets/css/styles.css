@@ -220,6 +220,13 @@ footer a { font-weight: 700; color: var(--text); }
 .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
 .cta .btn-save { grid-column: 1 / -1; min-height: 56px; }
 
+/* ================= Social row ================= */
+.socials { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.soc { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 15px; background: var(--card); border: 1px solid var(--line); color: var(--text); transition: transform .2s, background .2s; }
+.soc:active { transform: scale(.88); }
+.soc:hover { background: var(--card-2); }
+.soc .ic { width: 21px; height: 21px; }
+
 .rate-card { overflow: hidden; text-align: center; padding: 20px 14px 18px; border: 1px solid transparent; background: linear-gradient(var(--sheet), var(--sheet)) padding-box, linear-gradient(135deg, rgba(255, 194, 60, .8), rgba(255, 111, 181, .55), rgba(124, 92, 255, .7)) border-box; }
 .rate-card h2 { font-size: 18px; }
 .rate-card p { color: var(--muted); font-size: 13px; margin-top: 3px; }

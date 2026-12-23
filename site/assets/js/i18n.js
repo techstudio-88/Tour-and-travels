@@ -9,7 +9,7 @@ window.I18N = {
     'st.open': 'Open now', 'st.closed': 'Closed', 'st.closes': 'closes {time}', 'st.opens': 'opens {time}',
     'st.opensTomorrow': 'opens tomorrow ({day}) {time}', 'st.opensDay': 'opens {day} {time}', 'st.offToday': 'Closed today',
 
-    'a.save': 'Save contact', 'a.saved': 'Contact file ready – open it to save', 'a.call': 'Call now', 'a.whatsapp': 'WhatsApp',
+    'a.save': 'Save contact', 'a.saved': 'Contact file ready – open it to save', 'a.call': 'Call now', 'a.whatsapp': 'WhatsApp', 'a.follow': 'Follow us',
     'wa.hello': 'Hello {name}, I found you through your NFC card.',
 
     'share.title': 'Share this page', 'share.scan': 'Scan with any phone camera',
@@ -80,7 +80,7 @@ window.I18N = {
     'st.open': 'এখন খোলা', 'st.closed': 'এখন বন্ধ', 'st.closes': '{time}-এ বন্ধ হবে', 'st.opens': '{time}-এ খুলবে',
     'st.opensTomorrow': 'কাল ({day}) {time}-এ খুলবে', 'st.opensDay': '{day} {time}-এ খুলবে', 'st.offToday': 'আজ বন্ধ',
 
-    'a.save': 'কন্টাক্ট সেভ করুন', 'a.saved': 'কন্টাক্ট ফাইল তৈরি – খুলে সেভ করুন', 'a.call': 'কল করুন', 'a.whatsapp': 'হোয়াটসঅ্যাপ',
+    'a.save': 'কন্টাক্ট সেভ করুন', 'a.saved': 'কন্টাক্ট ফাইল তৈরি – খুলে সেভ করুন', 'a.call': 'কল করুন', 'a.whatsapp': 'হোয়াটসঅ্যাপ', 'a.follow': 'ফলো করুন',
     'wa.hello': 'নমস্কার {name}, আপনাদের NFC কার্ড থেকে যোগাযোগ করছি।',
 
     'share.title': 'এই পেজ শেয়ার করুন', 'share.scan': 'যেকোনো ফোনের ক্যামেরা দিয়ে স্ক্যান করুন',
