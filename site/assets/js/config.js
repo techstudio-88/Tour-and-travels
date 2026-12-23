@@ -37,6 +37,7 @@ window.CLIENT = {
   phoneDisplay: '+91 81458 03005',
   whatsapp: '918145803005',
 
+  printing: 'https://acting-building-howard-transcripts.trycloudflare.com',
   instagram: 'https://www.instagram.com/alok.sarkar18?dmpr=Ymk0MzMybnZkZzE3',
   instagramHandle: '@alok.sarkar18',
   youtube: 'https://youtube.com/@alkarff?si=MDkK29LCZ3tsbqLR',

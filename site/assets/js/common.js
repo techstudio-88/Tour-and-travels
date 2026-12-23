@@ -58,6 +58,7 @@
       call: 'tel:' + C.phone,
       whatsapp: App.waLink(App.t('wa.hello', { name: App.L(C.name) })),
       whatsappGroup: C.whatsappGroup || '',
+      printing: C.printing || '',
       instagram: C.instagram,
       youtube: C.youtube || '',
       facebook: C.facebook || '',
